@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Dog Haus Admin Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<body>
+    <header class="bg-[#FF3C38] text-white p-4 shadow-lg flex justify-evenly items-center"> 
+        <img src="./img/leftDogLogo.png" class="h-24" alt="" srcset="">
+        <div>
+            <h1 class="text-4xl font-black text-center text-[#FFB703] mb-2 ">Das Dog Haus</h1>
+            <h1 class="text-2xl font-black text-center text-[#FFB703]">Haute dogs for hungry humans</h1>
+        </div>
+        <img src="./img/rightDogLogo.png" class="h-24" alt="" srcset="">
+    </header>
+
+
+<div class="bg-gray-100 h-screen flex  items-center justify-center">
+
+    <div class="bg-white p-8 rounded-lg shadow-md w-96">
+
+        <h2 class="text-2xl font-bold mb-6 text-center">Admin Portal</h2>
+        <form id="loginForm">
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="username">
+                    Username
+                </label>
+                <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+                    id="username" type="text" placeholder="Username" required>
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="password">
+                    Password
+                </label>
+                <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" 
+                    id="password" type="password" placeholder="Password" required>
+            </div>
+            <div class="flex items-center justify-between">
+                <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" 
+                    type="submit">
+                    Login
+                </button>
+                <button class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" 
+                    type="reset">
+                    Reset
+                </button>
+            </div>
+        </form>
+    </div>
+
+     <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful!\n\n Click Ok to continue');
+            window.location.href="./menu.html"
+        });
+    </script>
+
+
+
+</div>
+
+
+<footer class="bg-[#FF3C38] text-white py-4 shadow-lg flex justify-evenly items-center"> 
+        <img src="./img/leftDogLogo.png" class="h-24" alt="" srcset="">
+        <div class="flex flex-col items-center gap-2">
+        <h2 class="text-4xl font-black text-center text-[#FFB703]">Das Dog Haus</h2>
+        <h3>123 Bachen Wurst Avenue</h3>
+        <h3>Frankenmuth, Michigan</h3>
+ </div>
+            <!-- weather data -->
+        <div id="weather-widget" class ="text:#fff bg-#1a1a1a p-4 font-sans rounded-xl w-[230px] leading-tight shadow-[0_12px_24px_rgba(0,0,0,0.4)] flex flex-col gap-2">
+            <div class="flex justify-between items-start">
+            <div class="flex flex-col">
+            <div id="weather-location" class="text-sm font-medium">
+                Loading...
+        </div>
+            <div id="weather-desc" class="text-sm opacity-80%">
+            --
+        </div>
+        </div>
+            <img id="weather-icon" src="" alt="" class="w-16 h-16px display:none;">
+        </div>
+
+        <div class="flex items-end gap-2;">
+            <div id="weather-temp" class="text-4xl font-medium mr-2">
+            --
+            </div>
+            <div class="text-sm opacity-80%">
+            <div id="weather-feels">Feels like --</div>
+            <div>Wind: <span id="weather-wind">--</span> mph</div>
+            <div>Humidity: <span id="weather-humidity">--</span>%</div>
+            </div>
+        </div>
+        </div>
+   
+
+
+
+
+
+        <img src="./img/rightDogLogo.png" class="h-24" alt="" srcset="">
+
+    <!-- script to fetch weather data -->
+
+<script>
+// -----------------------------
+// 1. CONFIG 
+// -----------------------------
+const WEATHER_API_KEY = "2b09a366cd054186929231629252510"; 
+const LOCATION_QUERY = "48734"; 
+const USE_FAHRENHEIT = true;    
+// -----------------------------
+// 2. BUILD URL
+// WeatherAPI current conditions endpoint looks like:
+//   https://api.weatherapi.com/v1/current.json?key=YOUR_KEY&q=QUERY
+// -----------------------------
+const weatherUrl = `https://api.weatherapi.com/v1/current.json?key=${WEATHER_API_KEY}&q=${encodeURIComponent(
+  LOCATION_QUERY
+)}&aqi=no`;
+
+// -----------------------------
+// 3. FETCH + RENDER
+// -----------------------------
+async function loadWeather() {
+  try {
+    const res = await fetch(weatherUrl);
+    if (!res.ok) {
+      throw new Error("Weather lookup failed");
+    }
+    const data = await res.json();
+
+    // Pull out what we need
+    const locationName = `${data.location.name}, ${data.location.region}`;
+    const conditionText = data.current.condition.text; // e.g. "Partly cloudy"
+    const iconUrl = "https:" + data.current.condition.icon; // WeatherAPI gives //cdn... so we prefix https:
+    const tempF = Math.round(data.current.temp_f);
+    const tempC = Math.round(data.current.temp_c);
+    const feelsF = Math.round(data.current.feelslike_f);
+    const feelsC = Math.round(data.current.feelslike_c);
+    const windMph = Math.round(data.current.wind_mph);
+    const humidity = data.current.humidity;
+
+    // Decide which units to show
+    const tempDisplay = USE_FAHRENHEIT ? `${tempF}°` : `${tempC}°`;
+    const feelsDisplay = USE_FAHRENHEIT
+      ? `Feels like ${feelsF}°`
+      : `Feels like ${feelsC}°`;
+
+    // Update DOM
+    document.getElementById("weather-location").textContent = locationName;
+    document.getElementById("weather-desc").textContent = conditionText;
+    document.getElementById("weather-temp").textContent = tempDisplay;
+    document.getElementById("weather-feels").textContent = feelsDisplay;
+    document.getElementById("weather-wind").textContent = windMph;
+    document.getElementById("weather-humidity").textContent = humidity;
+
+    const iconEl = document.getElementById("weather-icon");
+    iconEl.src = iconUrl;
+    iconEl.alt = conditionText;
+    iconEl.style.display = "block";
+
+  } catch (err) {
+    console.error(err);
+
+    document.getElementById("weather-location").textContent =
+      "Weather unavailable";
+    document.getElementById("weather-desc").textContent = "—";
+    document.getElementById("weather-temp").textContent = "--";
+    document.getElementById("weather-feels").textContent = "";
+    document.getElementById("weather-wind").textContent = "--";
+    document.getElementById("weather-humidity").textContent = "--";
+
+    const iconEl = document.getElementById("weather-icon");
+    iconEl.style.display = "none";
+  }
+}
+
+// run it
+loadWeather();
+</script>
+
+
+</footer>
+
+</html>

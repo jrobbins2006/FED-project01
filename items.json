@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Dog",
+    "description": "The original classic hotdog. Perfectly simple, for the hotdog purest.",
+    "price": 2.99,
+    "image" : "./img/classicDog.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Mac n Cheese Dog",
+    "description": "Classic Dog with mac and with aged cheddar cheese.",
+    "price": 3.99,
+    "image" : "./img/macNCheeseDog.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Bacon Swiss Dog",
+    "description": "Classic Dog topped with crispy bacon and swiss cheese",
+    "price": 3.99,
+    "image" : "./img/bacon-swiss.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Pizza Dog",
+    "description": "Classic hot dog with mozzarella, marinara, and parm, like your Grandma would make.",
+    "price": 3.99,
+    "image" : "./img/pizzaDog.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Hawaiian Dog",
+    "description": "Classic hot dog with the unholy combo of ham and pineapple. Your charged extra from ordering it.",
+    "price": 5.99,
+    "image" : "./img/hawaiianDog.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Buffalo Dog",
+    "description": "Classic dog, American cheese, buffalo sauce, blue cheese, celery",
+    "price": 3.99,
+    "image" : "./img/buffaloDog.jpg"
+  },
+  {
+      "id": 6,
+    "name": "Hurricane Dog",
+    "description": "Classic dog cheese, cherry peppers, hot relish, Sriracha",
+    "price": 3.99,
+    "image" : "./img/hurricaneDog.jpg"
+  },
+{
+    "id": 7,
+    "name": "Reuben Dog",
+    "description": "Classic dog with sour kraut swiss cheese and french dressing",
+    "price": 3.99,
+    "image" : "./img/rubenDog.jpg"
+},
+
+{
+    "id": 8,
+    "name": "Cubano Dog",
+    "description": "Classic dog Swiss, sauerkraut, thousand island dressing",
+    "price": 3.99,
+    "image" : "./img/cubanoDog.jpg"
+},
+{
+    "id": 9,
+    "name": "Mystery Dog",
+    "description": "Classic dog with whatever we reach for first.  The exact ingredients are ???",
+    "price": 2.99,
+    "image" : "./img/mysteryDog.jpg"
+},
+{
+    "id": 10,
+    "name": "Devil Dog",
+    "description": "Classic dog with cheese, jalapenos, hot relish, banana peppers, ranch",
+    "price": 3.99,
+    "image" : "./img/devilDog.jpg"
+}
+]
